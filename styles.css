@@ -19,6 +19,7 @@
 html,
 body {
   min-height: 100%;
+  overscroll-behavior: none;
 }
 
 body {
@@ -30,6 +31,13 @@ body {
     linear-gradient(90deg, rgba(54, 194, 180, 0.12), transparent 38%),
     linear-gradient(145deg, #17171b 0%, #202026 54%, #111114 100%);
   color: var(--ink);
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 button {
@@ -88,6 +96,7 @@ button:focus-visible {
   display: block;
   height: 100%;
   image-rendering: pixelated;
+  touch-action: none;
   width: 100%;
 }
 
@@ -233,6 +242,7 @@ h1 {
 .mobile-controls button {
   background: #263f42;
   border-color: rgba(54, 194, 180, 0.25);
+  touch-action: manipulation;
 }
 
 .mobile-controls [data-action="drop"] {
@@ -273,7 +283,7 @@ h1 {
   }
 
   .board-wrap {
-    max-height: 66vh;
+    max-height: 62svh;
     max-width: 360px;
   }
 
@@ -285,7 +295,7 @@ h1 {
 
 @media (max-width: 430px) {
   .app {
-    padding: 12px;
+    padding: 10px;
   }
 
   .actions,
